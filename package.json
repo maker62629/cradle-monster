@@ -1,0 +1,37 @@
+{
+  "name": "cradle-monster",
+  "version": "0.1.0",
+  "description": "Cradle Monster - wrestling team management platform for Grafton Wrestling",
+  "scripts": {
+    "dev": "vite build && concurrently -n worker,web -c yellow,cyan \"wrangler dev --port 8787\" \"vite\"",
+    "build": "vite build",
+    "seed": "node scripts/seed-d1.mjs",
+    "seed:remote": "node scripts/seed-d1.mjs --remote",
+    "db:migrate": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "deploy": "vite build && wrangler deploy",
+    "test": "node --test test/*.test.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "zod": "^4.6.7",
+    "hono": "^5.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "vite": "^8.4.2",
+    "wrangler": "^4.173.1",
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local development (git-ignored). In production set each with: npx wrangler secret put NAME
+# Required: long random string that signs sign-in sessions. Generate with: openssl rand -hex 32
+JWT_SECRET=
+# Optional: turns on AI video breakdowns (https://console.anthropic.com)
+ANTHROPIC_API_KEY=
+# Optional: real email delivery through Resend (https://resend.com). Without it, emails are only logged.
+RESEND_API_KEY=
