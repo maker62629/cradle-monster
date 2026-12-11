@@ -14,7 +14,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { webcrypto as crypto } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import Database from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 
 const remote = process.argv.includes('--remote');
 const where = remote ? '--remote' : '--local';
@@ -26,7 +26,7 @@ const wrangler = (...args) => execFileSync('npx', ['wrangler', ...args].map((a) 
 
 console.log('Building sample data...');
 execFileSync('node', ['scripts/sample-data/seed.js', '--reset'], { cwd: root, stdio: 'inherit', env: { ...process.env, DATA_DIR: tmp } });
-const db = new Database(path.join(tmp, 'cradle-monster.db'), { readonly: true });
+const db = new DatabaseSync(path.join(tmp, 'cradle-monster.db'), { readOnly: true });
 
 const ITER = 100000;
 async function pbkdf2(pw) {
@@ -67,4 +67,4 @@ for (const v of db.prepare('SELECT storage_key, thumbnail_key, mime_type FROM vi
   }
 }
 db.close();
-console.log('Done. Demo sign-ins: coach@ / wrestler@ / parent@demo.cradlemonster.app (password Hawks2026)');
+console.log(`Done. Demo sign-ins: coach@ / wrestler@ / parent@demo.cradlemonster.app (password ${process.env.DEMO_PASSWORD ? 'from DEMO_PASSWORD' : 'Hawks2026'})`);

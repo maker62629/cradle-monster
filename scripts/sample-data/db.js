@@ -1,5 +1,5 @@
 /** Temporary SQLite database used only to build the sample data (see scripts/seed-d1.mjs). */
-import Database from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite'; // built into Node 22.5+, no native install needed
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,9 +10,20 @@ fs.mkdirSync(DATA_DIR, { recursive: true });
 
 const DB_PATH = process.env.DB_PATH || path.join(DATA_DIR, 'cradle-monster.db');
 
-export const db = new Database(DB_PATH);
-db.pragma('journal_mode = WAL');
-db.pragma('foreign_keys = ON');
+export const db = new DatabaseSync(DB_PATH);
+db.exec('PRAGMA foreign_keys = ON');
+// Small helper matching the better-sqlite3 API the seed was written against.
+db.transaction = (fn) => (...args) => {
+  db.exec('BEGIN');
+  try {
+    const r = fn(...args);
+    db.exec('COMMIT');
+    return r;
+  } catch (e) {
+    db.exec('ROLLBACK');
+    throw e;
+  }
+};
 
 // Same schema the Worker uses (single source of truth: migrations/).
 db.exec(fs.readFileSync(path.join(here, '..', '..', 'migrations', '0001_init.sql'), 'utf8'));

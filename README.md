@@ -41,7 +41,7 @@ wrangler.jsonc     Cloudflare configuration
 
 ## Run it on your computer
 
-Needs Node 20 or newer.
+Needs Node 22.5 or newer.
 
 ```bash
 npm install
