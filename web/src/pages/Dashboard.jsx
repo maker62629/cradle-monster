@@ -18,7 +18,7 @@ function Hero({ user, d, children }) {
   const next = d.nextCompetitions[0];
   return (
     <div className="hero-banner">
-      <img className="hawk" src="/hawk-white.png" alt="" />
+      <img className="hawk" src="/hawk-white.svg" alt="" />
       <div className="kicker">{d.season} season</div>
       <h1>{greeting()}, {user.name.replace(/^Coach\s+/, '').split(' ')[0]}</h1>
       <p className="muted" style={{ margin: '8px 0 0', maxWidth: 620 }}>

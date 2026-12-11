@@ -29,7 +29,7 @@ function Profile({ w, reload, season, setSeason }) {
   return (
     <>
       <div className="hero-banner" style={{ display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap' }}>
-        <img className="hawk" src="/hawk-white.png" alt="" />
+        <img className="hawk" src="/hawk-white.svg" alt="" />
         <Avatar name={name} size="lg" />
         <div style={{ flex: 1, minWidth: 220, position: 'relative' }}>
           <div className="kicker">{w.level} · Grade {w.grade ?? '—'}{w.active ? '' : ' · Inactive'}</div>

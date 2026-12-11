@@ -24,9 +24,9 @@ export default function Login() {
   return (
     <div className="login">
       <div className="art">
-        <img className="hawk" src="/hawk-orange.png" alt="" />
+        <img className="hawk" src="/hawk-orange.svg" alt="" />
         <div className="row" style={{ position: 'relative' }}>
-          <img src="/badge.jpg" alt="Grafton Wrestling" style={{ width: 54, borderRadius: '50%' }} />
+          <img src="/badge.svg" alt="Grafton Wrestling" style={{ width: 54, borderRadius: '50%' }} />
           <div className="kicker" style={{ margin: 0 }}>Grafton Wrestling</div>
         </div>
         <div style={{ position: 'relative' }}>

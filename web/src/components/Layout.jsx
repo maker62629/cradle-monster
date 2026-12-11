@@ -45,7 +45,7 @@ export default function Layout() {
     <div className="app">
       <aside className={`sidebar ${open ? 'open' : ''}`}>
         <Link to="/" className="brand">
-          <img src="/hawk-orange.png" alt="" />
+          <img src="/hawk-orange.svg" alt="" />
           <div>
             <div className="name">Cradle<span>Monster</span></div>
             <div className="sub">Grafton Wrestling</div>
