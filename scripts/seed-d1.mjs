@@ -13,13 +13,16 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { webcrypto as crypto } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 import Database from 'better-sqlite3';
 
 const remote = process.argv.includes('--remote');
 const where = remote ? '--remote' : '--local';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cm-seed-'));
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const wrangler = (...args) => execFileSync('npx', ['wrangler', ...args], { cwd: root, stdio: 'inherit' });
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// On Windows, npx is a .cmd file and needs a shell; quote arguments that contain spaces.
+const win = process.platform === 'win32';
+const wrangler = (...args) => execFileSync('npx', ['wrangler', ...args].map((a) => (win && /\s/.test(a) ? `"${a}"` : a)), { cwd: root, stdio: 'inherit', shell: win });
 
 console.log('Building sample data...');
 execFileSync('node', ['scripts/sample-data/seed.js', '--reset'], { cwd: root, stdio: 'inherit', env: { ...process.env, DATA_DIR: tmp } });
